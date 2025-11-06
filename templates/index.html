@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .message {
+            margin-top: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Мое первое приложение</h1>
+    
+    <form method="POST" action="/show_message">
+        <button type="submit">Нажми меня!</button>
+    </form>
+    
+    {% if show_message %}
+    <div class="message">
+        Hello, World! 🎉
+    </div>
+    {% endif %}
+</body>
+</html>
