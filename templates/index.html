@@ -1,43 +1,55 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>My First App</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin: 50px;
-        }
-        button {
-            padding: 10px 20px;
-            font-size: 16px;
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: #45a049;
-        }
-        .message {
-            margin-top: 20px;
-            font-size: 24px;
-            color: #333;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализатор VK групп</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Мое первое приложение</h1>
-    
-    <form method="POST" action="/show_message">
-        <button type="submit">Нажми меня!</button>
-    </form>
-    
-    {% if show_message %}
-    <div class="message">
-        Hello, World! 🎉
+    <div class="container">
+        <h1>📊 Анализатор VK групп</h1>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <div class="flash-error">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST" enctype="multipart/form-data" class="upload-form">
+            <div class="form-group">
+                <label for="period">Выберите период:</label>
+                <select name="period" id="period" required>
+                    <option value="">-- Выберите период --</option>
+                    <option value="1">1-7 числа месяца</option>
+                    <option value="2">8-14 числа месяца</option>
+                    <option value="3">15-21 числа месяца</option>
+                    <option value="4">22-28 числа месяца</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="file">Загрузите Excel файл:</label>
+                <input type="file" name="file" id="file" accept=".xlsx,.xls" required>
+                <small>Файл должен содержать столбцы "название" и "орган власти"</small>
+            </div>
+            
+            <button type="submit" class="btn">🚀 Запустить анализ</button>
+        </form>
+        
+        <div class="info">
+            <h3>Инструкция:</h3>
+            <ol>
+                <li>Выберите период для анализа постов</li>
+                <li>Загрузите Excel файл с группами VK</li>
+                <li>Дождитесь обработки (может занять несколько минут)</li>
+                <li>Скачайте результат в формате Excel</li>
+            </ol>
+        </div>
     </div>
-    {% endif %}
 </body>
 </html>

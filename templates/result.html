@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты анализа</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Результаты анализа</h1>
+        
+        <div class="stats">
+            <h3>Статистика:</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">Всего постов:</span>
+                    <span class="stat-value">{{ total_posts }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Групп с нормой (≥3):</span>
+                    <span class="stat-value green">{{ groups_with_norm }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Групп с недостатком (<3):</span>
+                    <span class="stat-value red">{{ groups_with_few }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Всего групп:</span>
+                    <span class="stat-value">{{ results|length }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="download-section">
+            <a href="{{ url_for('download_file', filename=output_filename) }}" class="btn btn-download">
+                📥 Скачать Excel файл
+            </a>
+        </div>
+        
+        <div class="results">
+            <h3>Детали по группам:</h3>
+            <div class="results-grid">
+                {% for result in results %}
+                <div class="result-item {% if result.post_count >= 3 %}norm{% else %}few{% endif %}">
+                    <h4>{{ result.group_name }}</h4>
+                    <p><strong>Орган власти:</strong> {{ result.org_name }}</p>
+                    <p><strong>Постов:</strong> {{ result.post_count }}</p>
+                    <p><strong>Статус:</strong> 
+                        {% if result.post_count >= 3 %}
+                            <span class="status-norm">✅ НОРМА (≥3)</span>
+                        {% else %}
+                            <span class="status-few">❌ МАЛО (<3)</span>
+                        {% endif %}
+                    </p>
+                    <p><strong>Ссылка:</strong> 
+                        <a href="{{ result.group_url }}" target="_blank">{{ result.group_url }}</a>
+                    </p>
+                    {% if result.post_links %}
+                    <details>
+                        <summary>Ссылки на посты ({{ result.post_links|length }})</summary>
+                        <ul class="post-links">
+                            {% for link in result.post_links %}
+                            <li><a href="{{ link }}" target="_blank">{{ link }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </details>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="back-section">
+            <a href="{{ url_for('index') }}" class="btn btn-back">← Новый анализ</a>
+        </div>
+    </div>
+</body>
+</html>
